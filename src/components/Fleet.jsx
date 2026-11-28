@@ -6,11 +6,11 @@ import { motion } from "motion/react";
 import { ChevronLeft, ChevronRight, Users, Sparkles } from "lucide-react";
 
 // Import vehicle photographs as Vite static assets for bulletproof bundling
-import marutiDzire from "../assets/images/regenerated_image_1795858788010.webp";
-import innovaCrystaImg from "../assets/images/regenerated_image_1795859054427.webp";
-import travelloImg from "../assets/images/regenerated_image_1795864146730.webp";
-import hatchbackImg from "../assets/images/regenerated_image_1795872452709.png";
-import ertigaImg from "../assets/images/regenerated_image_1795873119709.png";
+import marutiDzire from "../assets/images/hyundai-aura.webp";
+import innovaCrystaImg from "../assets/images/innova-crysta.webp";
+import travelloImg from "../assets/images/urbania-traveller.webp";
+import hatchbackImg from "../assets/images/swift.webp";
+import ertigaImg from "../assets/images/suv-rumion-ertiga.webp";
 
 const vehicles = [
     { 

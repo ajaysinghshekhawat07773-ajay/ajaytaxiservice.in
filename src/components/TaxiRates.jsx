@@ -1,12 +1,12 @@
 // components/TaxiRates.jsx
 import { Phone, MessageSquare, ArrowRight } from "lucide-react";
-import swiftDzireImg from "../assets/images/regenerated_image_1795859244153.webp";
-import toyotaInnovaImg from "../assets/images/regenerated_image_1795859394300.webp";
-import innovaCrystaImg from "../assets/images/regenerated_image_1795859557665.webp";
-import tempoCrusherImg from "../assets/images/regenerated_image_1795860556397.png";
-import tempoTravellerImg from "../assets/images/regenerated_image_1795861519633.webp";
-import ertigaImg from "../assets/images/regenerated_image_1795873636045.png";
-import etiosImg from "../assets/images/regenerated_image_1795874432473.png";
+import swiftDzireImg from "../assets/images/hyundai-aura.webp";
+import toyotaInnovaImg from "../assets/images/innova-crysta.webp";
+import innovaCrystaImg from "../assets/images/innova-crysta.webp";
+import tempoCrusherImg from "../assets/images/tempo-crusher.webp";
+import tempoTravellerImg from "../assets/images/urbania-traveller.webp";
+import ertigaImg from "../assets/images/suv-rumion-ertiga.webp";
+import etiosImg from "../assets/images/toyota-etios.webp";
 
 const taxiRatesData = [
   {
