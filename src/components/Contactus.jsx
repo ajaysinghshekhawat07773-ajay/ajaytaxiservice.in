@@ -6,12 +6,14 @@ import { MapPin, Phone, Mail, Send, Compass } from "lucide-react";
 
 const ContactUs = () => {
     const [formStatus, setFormStatus] = useState("");
+    const [whatsappFallback, setWhatsappFallback] = useState("");
     const [loading, setLoading] = useState(false);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
         setLoading(true);
         setFormStatus("");
+        setWhatsappFallback("");
 
         const form = e.target;
 
@@ -39,15 +41,17 @@ const ContactUs = () => {
                 setFormStatus("✅ Your message has been sent. We’ll reply soon!");
                 form.reset();
             } else {
+                const text = encodeURIComponent(`Hi Ajay Taxi Service, Name: ${data.name}, Email: ${data.email}, Message: ${data.message}`);
+                setWhatsappFallback(`https://wa.me/917878329410?text=${text}`);
                 setFormStatus(`❌ ${result.error || "Unable to send your message right now."}`);
             }
         } catch {
-            setFormStatus("❌ Something went wrong. Please try again.");
+            const text = encodeURIComponent(`Hi Ajay Taxi Service, Name: ${data.name}, Email: ${data.email}, Message: ${data.message}`);
+            setWhatsappFallback(`https://wa.me/917878329410?text=${text}`);
+            setFormStatus("❌ Something went wrong. You can send your enquiry directly on WhatsApp:");
         } finally {
             setLoading(false);
         }
-
-        setTimeout(() => setFormStatus(""), 5000);
     };
 
     return (
@@ -180,8 +184,18 @@ const ContactUs = () => {
 
                             {/* Form Status Banner */}
                             {formStatus && (
-                                <div className="text-center p-3 rounded-xl bg-slate-50 border border-slate-100 font-bold text-xs text-slate-800 animate-fade-in mt-4">
-                                    {formStatus}
+                                <div className="text-center p-3 rounded-xl bg-slate-50 border border-slate-200 font-bold text-xs text-slate-800 animate-fade-in mt-4 space-y-2.5">
+                                    <p>{formStatus}</p>
+                                    {whatsappFallback && (
+                                        <a
+                                            href={whatsappFallback}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-[#1DB954] hover:bg-[#16a34a] text-white rounded-lg font-extrabold uppercase tracking-wider text-[11px] transition-colors"
+                                        >
+                                            Send via WhatsApp
+                                        </a>
+                                    )}
                                 </div>
                             )}
                         </form>
